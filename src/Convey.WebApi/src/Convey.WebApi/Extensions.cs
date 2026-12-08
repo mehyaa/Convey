@@ -329,7 +329,12 @@ public static class Extensions
             }
 
             var results = new List<ValidationResult>();
-            if (Validator.TryValidateObject(payload, new ValidationContext(payload), results))
+            if (await Validator.TryValidateObjectAsync(
+                    payload,
+                    new ValidationContext(payload),
+                    results,
+                    false,
+                    httpContext.RequestAborted))
             {
                 return payload;
             }
@@ -338,6 +343,10 @@ public static class Extensions
             await httpContext.Response.WriteJsonAsync(results);
 
             return default;
+        }
+        catch (OperationCanceledException) when (httpContext.RequestAborted.IsCancellationRequested)
+        {
+            throw;
         }
         catch (Exception ex)
         {

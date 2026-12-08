@@ -5,7 +5,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.Certificate" Version="10.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Certificate" Version="11.0.0" />
   </ItemGroup>
 
 </Project>
