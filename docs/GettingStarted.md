@@ -9,7 +9,7 @@ This guide shows a practical end‑to‑end setup of a microservice using Convey
 
 ## Prerequisites
 
-- .NET 10.0 or later
+- .NET 11.0 or later
 - Basic knowledge of C# and ASP.NET Core
 - (Optional) Docker for running dependencies like MongoDB, RabbitMQ
 
@@ -36,7 +36,7 @@ dotnet add package Convey.Auth
 
 ### Step 3: Configure Services
 
-Update `Program.cs` (minimal hosting, .NET 8):
+Update `Program.cs` (minimal hosting, .NET 11):
 
 ```csharp
 using Convey;

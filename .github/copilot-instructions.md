@@ -5,10 +5,10 @@
 **Convey** is a .NET microservices framework that provides a simple recipe for building .NET Core microservices. This is an unofficial fork maintained by mehyaa of the original Convey package (snatch-dev/Convey).
 
 ### Key Information
-- **Language**: C# (.NET 10.0)
+- **Language**: C# 15 (.NET 11.0)
 - **Project Type**: Multi-project solution producing NuGet packages
 - **Size**: 32 library projects + 3 sample applications (35 total projects)
-- **Target Framework**: net10.0 (configured in Directory.Build.props)
+- **Target Framework**: net11.0 (configured in Directory.Build.props)
 - **Repository Structure**: Monorepo with multiple NuGet package projects
 
 ### Purpose
@@ -158,13 +158,13 @@ Located in `samples/`:
 ## Continuous Integration
 
 ### GitHub Actions Workflow (.github/workflows/main.yml)
-- **Trigger**: Push to `edge` branch, manual dispatch, or repository dispatch
-- **Runtime**: ubuntu-latest with .NET 9
+- **Trigger**: Push or pull request to `master`, manual dispatch, or repository dispatch
+- **Runtime**: ubuntu-latest with the SDK major version from `Directory.Build.props`
 - **Steps**:
-  1. Setup .NET 9
+  1. Setup the .NET SDK detected from the target framework
   2. Checkout source
-  3. Build with versioning (format: YY.9.{run_number})
-  4. Run tests (no-op since no test projects exist)
+  3. Build with versioning (format: YY.{target_framework_major}.{run_number})
+  4. Run the existing test projects
   5. Publish NuGet packages to GitHub Packages
   6. Publish symbol packages (.snupkg)
 
@@ -193,9 +193,8 @@ dotnet build Convey.slnx \
 **Issue**: Warning NU5104 about prerelease dependency in Convey.Tracing.Jaeger.
 **Workaround**: This is a known issue with OpenTelemetry.Resources.Container package. The warning is expected and can be ignored.
 
-### 3. No Tests Available
-**Issue**: `dotnet test` returns immediately with no tests found.
-**Explanation**: This is intentional - the repository does not contain unit test projects. Do not add test projects unless explicitly requested.
+### 3. Test Projects
+Run the existing test suite with `dotnet test Convey.slnx -c Release`. Some test projects may not contain discoverable tests.
 
 ### 4. Build Artifacts in Git
 **Issue**: Ensure bin/, obj/, *.nupkg files are not committed.
@@ -224,7 +223,7 @@ dotnet build Convey.slnx \
 
 ### Directory.Build.props
 - Defines shared properties for all projects
-- **Target Framework**: net10.0
+- **Target Framework**: net11.0
 - **Authors**: mehyaa, DevMentors.io
 - **License**: MIT
 - **Repository URL**: https://github.com/mehyaa/Convey.git
@@ -257,7 +256,7 @@ services.AddConvey()
 
 ## Additional Notes
 
-- **No Unit Tests**: This repository does not have test projects. Changes should be validated by building successfully and reviewing the code.
+- **Tests**: Test projects are located under `test/`; run them when validating code changes.
 - **Package Versioning**: Handled by CI/CD based on build number
 - **Samples**: Use the sample applications in `samples/` to understand how packages work together
 - **Docker Support**: Docker compose files are provided for running sample services with dependencies
